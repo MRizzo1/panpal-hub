@@ -1,0 +1,24 @@
+# Hub repo: ignore everything, then allow only hub-managed files
+/*
+
+# Hub-managed files and directories
+!.gitignore
+!AGENTS.md
+!CLAUDE.md
+!stack.md
+!config.template.json
+!README.md
+!docs/
+!.claude/
+!.agents/
+!.windsurf/
+!.cursor/
+
+# Inside .claude/, ignore local settings
+.claude/settings.local.json
+
+# Runtime config (developer copies from config.template.json)
+config.json
+
+# Node deps (if dev-tools added later)
+node_modules/

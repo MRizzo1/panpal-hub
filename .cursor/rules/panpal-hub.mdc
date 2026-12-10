@@ -1,0 +1,32 @@
+---
+alwaysApply: true
+---
+
+# PanPal Hub — Cursor Rules
+
+Hub repository coordinating `panpal-service` (Kotlin/Spring Boot) and `panpal-website` (Next.js/React).
+
+## Canonical Workflow
+
+All workflow rules: `AGENTS.md` (root).
+Hub-specific instructions: `.claude/AGENTS-hub.md`.
+Command specs: `.claude/commands/`.
+Agent roles: `.claude/agents/`.
+Skills: `.claude/skills/`.
+
+These are tool-neutral assets. Read them as workflow definitions.
+
+## Key Context
+
+- `stack.md` — Product, teams registry, shared infra, TBD decisions.
+- `config.json` — Paths, PR defaults, guards.
+- `docs/` — Features, plans, decisions, research, knowledge.
+
+## Rules
+
+- No application code in the hub.
+- Read `AGENTS.md` for behavioral expectations.
+- Read `stack.md` before product/architecture work.
+- Cross-repo features: spec here, implement in repos.
+- Backend changes first, then frontend.
+- Never commit secrets.

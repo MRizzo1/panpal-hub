@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# PanPal Hub — SessionStart hook.
+# Injects a short bootstrap reminder with hub context and active branch info.
+# Always exits 0 and emits valid JSON so it can never block a session.
+
+set -uo pipefail
+
+ROOT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
+PARENT="$(cd "$ROOT/.." && pwd)"
+
+# Drain stdin (Claude Code passes JSON on stdin); we don't need it.
+cat >/dev/null 2>&1 || true
+
+# Current branch
+branch="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+
+# Check for uncommitted work in sibling repos
+service_status=""
+website_status=""
+if [ -d "$PARENT/panpal-service" ]; then
+  svc_changes=$(git -C "$PARENT/panpal-service" status --porcelain 2>/dev/null | head -3)
+  if [ -n "$svc_changes" ]; then
+    service_status="panpal-service has uncommitted changes."
+  fi
+fi
+if [ -d "$PARENT/panpal-website" ]; then
+  web_changes=$(git -C "$PARENT/panpal-website" status --porcelain 2>/dev/null | head -3)
+  if [ -n "$web_changes" ]; then
+    website_status="panpal-website has uncommitted changes."
+  fi
+fi
+
+repo_notes=""
+[ -n "$service_status" ] && repo_notes="${repo_notes} ${service_status}"
+[ -n "$website_status" ] && repo_notes="${repo_notes} ${website_status}"
+
+# Check config.json exists
+config_note=""
+if [ ! -f "$ROOT/config.json" ]; then
+  config_note="config.json missing — copy from config.template.json."
+fi
+
+read -r -d '' context <<EOF || true
+[PanPal Hub] Bootstrap: read .claude/AGENTS-hub.md for hub instructions. AGENTS.md has behavioral rules + pipeline. stack.md has product context + teams registry. Branch: ${branch}.${repo_notes:+ ${repo_notes}}${config_note:+ ${config_note}}
+EOF
+
+# JSON-escape the context string.
+esc() {
+  local s="$1"
+  s="${s//\\/\\\\}"; s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"; s="${s//$'\r'/\\r}"; s="${s//$'\t'/\\t}"
+  printf '%s' "$s"
+}
+context_escaped=$(esc "$context")
+
+printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$context_escaped"
+exit 0
