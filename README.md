@@ -1,22 +1,18 @@
-<img width="2419" height="1661" alt="image" src="https://github.com/user-attachments/assets/fbbc439d-2a7f-46e4-9f78-2ad33bed368f" /># PanPal
-
 AI-powered cooking helper. Upload food photos, get ingredient identification, cooking suggestions, and nutritional context.
 
-<!-- TODO: Replace with actual screenshot -->
-<!-- ![PanPal Dashboard](docs/media/dashboard.png) -->
+<img width="2419" height="1661" alt="image" src="https://github.com/user-attachments/assets/1bfd9ccd-4439-471b-95da-2bc9fef5e3dc" />
 
 ## Demo
 
-<!-- TODO: Add demo GIF or video showing the upload → analysis flow -->
-<!-- ![Demo](docs/media/demo-upload.gif) -->
+<img width="800" height="549" alt="Screencastfrom10-12-26224257-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/94cc07af-a9c9-44cb-b9c4-289f85bb0dd5" />
 
 ## Features
 
-- **Media Upload** — Drag-and-drop food photos with real-time upload progress
-- **AI Analysis** — Automated ingredient identification and cooking suggestions powered by Gemini AI
-- **Async Processing** — Event-driven Kafka pipeline with status tracking (pending → complete/failed)
-- **Gallery** — Browse, filter, and manage analyzed media
-- **Auth** — Auth0 login with protected routes and JWT-secured API
+- **Media Upload**: Drag-and-drop food photos with real-time upload progress
+- **AI Analysis**: Automated ingredient identification and cooking suggestions powered by Gemini AI
+- **Async Processing**: Event-driven Kafka pipeline with status tracking (pending → complete/failed)
+- **Gallery**: Browse, filter, and manage analyzed media
+- **Auth**: Auth0 login with protected routes and JWT-secured API
 
 ## Architecture
 
