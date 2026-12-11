@@ -1,4 +1,4 @@
-# PanPal
+<img width="2419" height="1661" alt="image" src="https://github.com/user-attachments/assets/fbbc439d-2a7f-46e4-9f78-2ad33bed368f" /># PanPal
 
 AI-powered cooking helper. Upload food photos, get ingredient identification, cooking suggestions, and nutritional context.
 
@@ -65,12 +65,18 @@ This is a **multi-repo project**. The hub coordinates; each service implements.
 
 ## Screenshots
 
-<!-- TODO: Add screenshots. Save them in docs/media/ -->
-<!--
+
 | Upload Flow | Gallery | Analysis Result |
 |-------------|---------|-----------------|
-| ![Upload](docs/media/upload-flow.png) | ![Gallery](docs/media/gallery.png) | ![Analysis](docs/media/analysis-result.png) |
--->
+| <img width="2419" height="1661" alt="image" src="https://github.com/user-attachments/assets/ce114efa-1498-4a81-8e6d-1f22ed9598f5" />
+ | <img width="2419" height="1661" alt="image" src="https://github.com/user-attachments/assets/0c908ba8-18ec-4256-845e-9f509aa467b6" />
+ | <img width="2419" height="1661" alt="image" src="https://github.com/user-attachments/assets/169c9e84-1fc5-4e37-951a-b2bf501b2846" />
+ |
+
+ 
+
+
+
 
 ## Getting Started
 
@@ -125,9 +131,9 @@ panpal-website (separate repo)
 
 ## Key Design Decisions
 
-- **Event-driven analysis** — Media analysis runs through Kafka, not synchronous API calls. Failed analyses retry via dead-letter recovery. A scheduled sweeper catches stuck items.
-- **Multi-repo separation** — Hub captures *what* and *why*; service repos figure out *how*. Cross-cutting features start in the hub, then each repo implements independently.
-- **AI output is assistive** — No food-safety, allergy, or medical claims. AI suggestions are clearly framed as non-authoritative.
+- **Event-driven analysis**: Media analysis runs through Kafka, not synchronous API calls. Failed analyses retry via dead-letter recovery. A scheduled sweeper catches stuck items.
+- **Multi-repo separation**: Hub captures *what* and *why*; service repos figure out *how*. Cross-cutting features start in the hub, then each repo implements independently.
+- **AI output is assistive**: No food-safety, allergy, or medical claims. AI suggestions are clearly framed as non-authoritative.
 
 ## Testing
 
