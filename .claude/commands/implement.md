@@ -35,7 +35,7 @@ The ONE command that writes code. Executes a plan from `docs/plans/` phase by ph
 
 4. **Verify.** Run the verification commands specified in the plan:
    - Backend: `./gradlew :panpal-service-ng:compileKotlin` or `:test`
-   - Frontend: `npm run build` or `npm run lint` (from `panpal-website/`)
+   - Frontend: `pnpm build` or `pnpm lint` (from `panpal-website/`)
    - Both: whatever the plan specifies
 
 5. **Report.** Tell the user what was done, what passed, what's next.
